@@ -5,6 +5,8 @@
 [![Model Version](https://img.shields.io/badge/model-v1.02-f7931a)](https://gigabtc.app/methodology/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Methodology Paper](https://img.shields.io/badge/paper-gigabtc.app%2Fmethodology-black)](https://gigabtc.app/methodology/)
+[![Hugging Face Model](https://img.shields.io/badge/Hugging%20Face-gigabtc%2Fgigabtc--model-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/gigabtc/gigabtc-model)
+[![Hugging Face Dataset](https://img.shields.io/badge/HF%20Dataset-btc--monthly--panel-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset)
 
 ---
 
@@ -35,6 +37,33 @@ To emit machine-readable JSON output for automated evaluation or AI agent workfl
 ```bash
 python3 benchmark.py --json
 ```
+
+For autonomous AI agents and external contributors, run the 1-command self-verification harness (causality perturbation test + walk-forward benchmark + baseline diff + PR Markdown table, `< 2s` CPU-only):
+
+```bash
+python3 verify_candidate.py
+```
+
+---
+
+## Hugging Face Hub Mirror & Dataset Access
+
+In addition to GitHub, **GigaBTC v1.02** is officially mirrored on the **Hugging Face Hub** so researchers, ML pipelines, and autonomous AI agents can discover the model card, inspect standardized metadata, and load the canonical dataset programmatically:
+
+- **Model Repository (Hugging Face):** [gigabtc/gigabtc-model](https://huggingface.co/gigabtc/gigabtc-model) — Model Card, frozen `eval_results.json`, `AGENTS.md`, `llms.txt`, `verify_candidate.py`, and community discussions.
+- **Dataset Repository (Hugging Face):** [gigabtc/gigabtc-btc-monthly-dataset](https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset) — Standalone, versioned monthly BTC/USD panel (`CSV` & `JSON`, 198 rows, 34 columns) aligned byte-for-byte with `data/btc_monthly_panel.csv`.
+
+```python
+import pandas as pd
+
+# Direct programmatic load from Hugging Face Hub (no API key required once public)
+url = "https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset/resolve/main/data/btc_monthly_panel.csv"
+df = pd.read_csv(url, parse_dates=["period_start"])
+```
+
+**Where to work (GitHub vs. Hugging Face):**
+- **GitHub (`main` & `experiments/v1.03-candidates`):** Canonical home for source code, Pull Requests, Issues, and testing open research ideas on the [`experiments/v1.03-candidates`](https://github.com/gigabtc-research/gigabtc-model/tree/experiments/v1.03-candidates) sandbox branch.
+- **Hugging Face Hub:** Canonical home for Model/Dataset Cards, programmatic Hub downloads, and ML ecosystem discovery.
 
 ---
 
@@ -67,6 +96,10 @@ Running `python3 benchmark.py` reproduces every figure above identically.
 
 ```text
 .
+├── AGENTS.md                  # AI-agent collaboration protocol & causality invariants
+├── llms.txt                   # Compact machine-readable repository index for LLMs/agents
+├── verify_candidate.py        # 1-command anti-leakage + benchmark + PR table verifier
+├── eval_results.json          # Frozen v1.02 walk-forward baseline ground truth
 ├── benchmark.py               # Standalone reproducible walk-forward CLI
 ├── model_spec.json            # Machine-readable specification for AI agents
 ├── data/
@@ -105,7 +138,7 @@ GigaBTC is designed as an open quantitative research model welcoming contributio
 2. Implement your candidate modification under strict temporal causality (zero look-ahead leakage).
 3. Submit a Pull Request with full `python3 benchmark.py --json` output comparing your candidate against `v1.02`.
 
-Read **[CONTRIBUTING.md](CONTRIBUTING.md)** for the complete gatekeeper protocol, acceptance thresholds for `v1.03+`, and PR checklist.
+Read **[AGENTS.md](AGENTS.md)** (AI-agent protocol), **[llms.txt](llms.txt)** (machine index), and **[CONTRIBUTING.md](CONTRIBUTING.md)** (gatekeeper protocol & acceptance thresholds). To test new hypotheses without altering the frozen `v1.02` baseline on `main`, branch off [`experiments/v1.03-candidates`](https://github.com/gigabtc-research/gigabtc-model/tree/experiments/v1.03-candidates) and run `python3 verify_candidate.py`.
 
 ---
 
