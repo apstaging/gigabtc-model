@@ -33,7 +33,7 @@ from model.ensemble import project_ensemble
 
 def run_causality_test(panel) -> dict:
     """Perturb all rows t > c and verify zero look-ahead leakage at multiple cutoffs."""
-    test_cutoffs = [c for c in (96, 120, 144, 168) if c + 12 < len(panel.dates)]
+    test_cutoffs = [c for c in (96, 120, 144, 168) if c + 12 < len(panel.months)]
     horizon = 48
     max_diff = 0.0
     checked = []
@@ -65,7 +65,7 @@ def run_causality_test(panel) -> dict:
             )
         )
         max_diff = max(max_diff, diff)
-        checked.append({"cutoff_idx": c, "date": str(panel.dates[c]), "max_abs_diff": diff})
+        checked.append({"cutoff_idx": c, "date": str(panel.months[c]), "max_abs_diff": diff})
 
     return {
         "passed": max_diff == 0.0,
