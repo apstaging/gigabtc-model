@@ -104,8 +104,7 @@ def compare_against_baseline(current: dict, baseline_path: Path) -> dict:
 
 def format_pr_markdown(causality: dict, diff: dict) -> str:
     b, c, d = diff["baseline"], diff["candidate"], diff["deltas"]
-    return "
-".join(
+    return "\n".join(
         [
             "### Automated Verification (`python3 verify_candidate.py`)",
             f"- **Causality / Anti-Leakage Check:** `{'PASS' if causality['passed'] else 'FAIL'}` (max_abs_diff = `{causality['max_abs_diff']}` across {len(causality['cutoffs_checked'])} cutoffs)",
