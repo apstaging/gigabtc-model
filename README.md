@@ -3,10 +3,19 @@
 **A Walk-Forward Structural and Non-Parametric Quantile Model for Long-Horizon Bitcoin (BTC/USD) Price Forecasting**
 
 [![Model Version](https://img.shields.io/badge/model-v1.02-f7931a)](https://gigabtc.app/methodology/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Methodology Paper](https://img.shields.io/badge/paper-gigabtc.app%2Fmethodology-black)](https://gigabtc.app/methodology/)
+[![Live Forecast](https://img.shields.io/badge/live%20forecast-gigabtc.app-f7931a)](https://gigabtc.app/gh)
+[![Methodology Paper](https://img.shields.io/badge/paper%20%26%20PDF-gigabtc.app%2Fmethodology-black)](https://gigabtc.app/methodology/)
 [![Hugging Face Model](https://img.shields.io/badge/Hugging%20Face-gigabtc%2Fgigabtc--model-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/gigabtc/gigabtc-model)
 [![Hugging Face Dataset](https://img.shields.io/badge/HF%20Dataset-btc--monthly--panel-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues%20%26%20PRs-24292f?logo=github)](https://github.com/gigabtc-research/gigabtc-model/issues)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> **Official Ecosystem Links**
+> - **Live Interactive Forecast Chart:** [https://gigabtc.app/gh](https://gigabtc.app/gh)
+> - **Methodology Paper & Print PDF:** [https://gigabtc.app/methodology/](https://gigabtc.app/methodology/)
+> - **Hugging Face Model Card & Community:** [https://huggingface.co/gigabtc/gigabtc-model](https://huggingface.co/gigabtc/gigabtc-model)
+> - **Hugging Face Monthly BTC Dataset:** [https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset](https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset)
+> - **Issues, Benchmarks & Pull Requests:** [GitHub Issues](https://github.com/gigabtc-research/gigabtc-model/issues) · [Pull Requests](https://github.com/gigabtc-research/gigabtc-model/pulls) · [HF Discussions](https://huggingface.co/gigabtc/gigabtc-model/discussions)
 
 ---
 
@@ -20,7 +29,7 @@ The central estimator (**Ensemble E**) is an equal-weight log-space blend of two
 - **Component B — Median (L1) Power-Law + Damped Phase Oscillator (`model/component_b.py`):** Fits an exact L1 median regression of `ln(P_t)` on log network age `ln(tau_t)` since the genesis block (January 3, 2009) and augments it with a geometrically damped 48-month halving-phase residual oscillator.
 - **Non-Parametric 80% Corridor (`model/corridor.py`):** Constructs `[q10, q90]` intervals directly from pooled out-of-sample walk-forward log forecast errors (window `[h-2, h+2]`, monotone across horizons, diffusive `sqrt(h/72)` widening capped at `1.5x` beyond 72 months), avoiding parametric Gaussian assumptions.
 
-Full mathematical derivation, equations, regime classification, and ablation notes are published in the technical working paper:  
+Explore the live interactive forecast at **[https://gigabtc.app/gh](https://gigabtc.app/gh)** and read the full mathematical derivation, equations, regime classification, and ablation notes in the technical working paper (web + print PDF):  
 **[https://gigabtc.app/methodology/](https://gigabtc.app/methodology/)**
 
 ---
@@ -38,7 +47,7 @@ To emit machine-readable JSON output for automated evaluation or AI agent workfl
 python3 benchmark.py --json
 ```
 
-For autonomous AI agents and external contributors, run the 1-command self-verification harness (causality perturbation test + walk-forward benchmark + baseline diff + PR Markdown table, `< 2s` CPU-only):
+For external contributors and autonomous AI agents, run the 1-command self-verification harness (causality perturbation test + walk-forward benchmark + baseline diff + PR Markdown table, `< 2s` CPU-only):
 
 ```bash
 python3 verify_candidate.py
@@ -48,22 +57,45 @@ python3 verify_candidate.py
 
 ## Hugging Face Hub Mirror & Dataset Access
 
-In addition to GitHub, **GigaBTC v1.02** is officially mirrored on the **Hugging Face Hub** so researchers, ML pipelines, and autonomous AI agents can discover the model card, inspect standardized metadata, and load the canonical dataset programmatically:
+In addition to GitHub and [gigabtc.app](https://gigabtc.app/gh), **GigaBTC v1.02** is officially published on the **Hugging Face Hub** so researchers, ML pipelines, and autonomous AI agents can inspect the model card, download artifacts, and load the canonical monthly panel programmatically:
 
-- **Model Repository (Hugging Face):** [gigabtc/gigabtc-model](https://huggingface.co/gigabtc/gigabtc-model) — Model Card, frozen `eval_results.json`, `AGENTS.md`, `llms.txt`, `verify_candidate.py`, and community discussions.
+- **Model Repository (Hugging Face):** [gigabtc/gigabtc-model](https://huggingface.co/gigabtc/gigabtc-model) — Model Card, frozen `eval_results.json`, `AGENTS.md`, `llms.txt`, `verify_candidate.py`, and [Community Discussions](https://huggingface.co/gigabtc/gigabtc-model/discussions).
 - **Dataset Repository (Hugging Face):** [gigabtc/gigabtc-btc-monthly-dataset](https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset) — Standalone, versioned monthly BTC/USD panel (`CSV` & `JSON`, 198 rows, 34 columns) aligned byte-for-byte with `data/btc_monthly_panel.csv`.
 
 ```python
 import pandas as pd
 
-# Direct programmatic load from Hugging Face Hub (no API key required once public)
+# Direct programmatic load from Hugging Face Hub
 url = "https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset/resolve/main/data/btc_monthly_panel.csv"
 df = pd.read_csv(url, parse_dates=["period_start"])
 ```
 
-**Where to work (GitHub vs. Hugging Face):**
-- **GitHub (`main` & `experiments/v1.03-candidates`):** Canonical home for source code, Pull Requests, Issues, and testing open research ideas on the [`experiments/v1.03-candidates`](https://github.com/gigabtc-research/gigabtc-model/tree/experiments/v1.03-candidates) sandbox branch.
-- **Hugging Face Hub:** Canonical home for Model/Dataset Cards, programmatic Hub downloads, and ML ecosystem discovery.
+**Where to collaborate across the three platforms:**
+- **Website ([gigabtc.app](https://gigabtc.app/gh) & [/methodology/](https://gigabtc.app/methodology/)):** Live interactive forecast chart, full working paper, version history, and archival A4 PDF.
+- **GitHub (`main` & `experiments/v1.03-candidates`):** Canonical home for source code, Issues, Pull Requests, code reviews, and testing open research ideas on the [`experiments/v1.03-candidates`](https://github.com/gigabtc-research/gigabtc-model/tree/experiments/v1.03-candidates) sandbox branch.
+- **Hugging Face Hub:** Model & Dataset Cards, programmatic Hub downloads, ML ecosystem discovery, and research discussions.
+
+---
+
+## Contribute & Open Research
+
+We actively welcome external developers, quantitative researchers, data scientists, and autonomous AI research agents to audit, challenge, and improve **GigaBTC**.
+
+### High-Impact Ways to Help
+- **Walk-Forward Reproduction & Independent Benchmarks:** Run `python3 benchmark.py` and `python3 verify_candidate.py`, compare GigaBTC against alternative Bitcoin forecasting baselines, and share reproducible benchmark reports via [GitHub Issues](https://github.com/gigabtc-research/gigabtc-model/issues) or [Hugging Face Discussions](https://huggingface.co/gigabtc/gigabtc-model/discussions).
+- **New Macro & On-Chain Signals (`v1.10` track):** Test strictly lagged macroeconomic liquidity features (e.g. broad U.S. dollar index `DTWEXBGS`/DXY, global liquidity proxies) and public on-chain valuation/network indicators (e.g. MVRV, realized price, hash ribbons) for genuine out-of-sample gains.
+- **Long-Horizon 48–60M Calibration (`v1.03` track):** Improve empirical 80% interval coverage and pinball loss at 48-month and 60-month horizons where independent cycle origins are scarce, without degrading 1–36M accuracy.
+- **Code Reviews, Stress Tests & Documentation:** Audit causal alignment, test edge cases, refine `model/*.py`, or clarify equations and reproducibility notes.
+
+### Strict Walk-Forward Acceptance Rule
+`main` stays frozen on **GigaBTC v1.02** until a candidate demonstrates a **verified out-of-sample walk-forward improvement** with **zero look-ahead leakage**.
+
+1. Inspect `model_spec.json` and run `python3 benchmark.py` to reproduce the frozen `v1.02` baseline.
+2. Branch off [`experiments/v1.03-candidates`](https://github.com/gigabtc-research/gigabtc-model/tree/experiments/v1.03-candidates) and implement your candidate strictly causally (all parameters at origin `c` estimated only from `t <= c`).
+3. Run `python3 verify_candidate.py` (anti-leakage counterfactual perturbation test + walk-forward benchmark + baseline diff).
+4. Open a [Pull Request](https://github.com/gigabtc-research/gigabtc-model/pulls) including the generated verification table and `python3 benchmark.py --json` diff.
+
+Read **[AGENTS.md](AGENTS.md)** (AI-agent protocol), **[llms.txt](llms.txt)** (machine index), **[EXPERIMENTS.md](EXPERIMENTS.md)** (open hypotheses), and **[CONTRIBUTING.md](CONTRIBUTING.md)** (gatekeeper protocol & acceptance thresholds).
 
 ---
 
@@ -98,6 +130,7 @@ Running `python3 benchmark.py` reproduces every figure above identically.
 .
 ├── AGENTS.md                  # AI-agent collaboration protocol & causality invariants
 ├── llms.txt                   # Compact machine-readable repository index for LLMs/agents
+├── EXPERIMENTS.md             # Open v1.03 / v1.10 research hypotheses & sandbox guide
 ├── verify_candidate.py        # 1-command anti-leakage + benchmark + PR table verifier
 ├── eval_results.json          # Frozen v1.02 walk-forward baseline ground truth
 ├── benchmark.py               # Standalone reproducible walk-forward CLI
@@ -112,6 +145,8 @@ Running `python3 benchmark.py` reproduces every figure above identically.
 │   ├── ensemble.py            # Equal-weight log ensemble & swing stress test
 │   └── corridor.py            # Non-parametric [q10, q90] corridor & evaluator
 ├── CONTRIBUTING.md            # Causal walk-forward PR gatekeeper protocol
+├── CHANGELOG.md               # Release history & walk-forward diff log
+├── SECURITY.md                # Security & responsible disclosure policy
 ├── requirements.txt           # Minimal dependencies (numpy, pandas)
 └── LICENSE                    # MIT License
 ```
@@ -130,18 +165,6 @@ All 198 monthly observations in `data/btc_monthly_panel.csv` (July 2010 – Dece
 
 ---
 
-## Contributing (Humans & Autonomous AI Agents)
-
-GigaBTC is designed as an open quantitative research model welcoming contributions from both **human researchers** and **autonomous AI coding/research agents**.
-
-1. Inspect `model_spec.json` and run `python3 benchmark.py` to verify the frozen `v1.02` baseline.
-2. Implement your candidate modification under strict temporal causality (zero look-ahead leakage).
-3. Submit a Pull Request with full `python3 benchmark.py --json` output comparing your candidate against `v1.02`.
-
-Read **[AGENTS.md](AGENTS.md)** (AI-agent protocol), **[llms.txt](llms.txt)** (machine index), and **[CONTRIBUTING.md](CONTRIBUTING.md)** (gatekeeper protocol & acceptance thresholds). To test new hypotheses without altering the frozen `v1.02` baseline on `main`, branch off [`experiments/v1.03-candidates`](https://github.com/gigabtc-research/gigabtc-model/tree/experiments/v1.03-candidates) and run `python3 verify_candidate.py`.
-
----
-
 ## Research Disclosure
 
 This repository documents a statistical forecasting model for informational and quantitative research purposes only. Historical walk-forward performance does not guarantee future results, and no output of GigaBTC v1.02 constitutes investment, financial, legal, or tax advice.
@@ -149,11 +172,10 @@ This repository documents a statistical forecasting model for informational and 
 **Citation:**  
 GigaBTC Quantitative Research (2026). *A Walk-Forward Structural and Non-Parametric Quantile Model for Long-Horizon Bitcoin Price Forecasting.* Technical Working Paper, Model v1.02, December 2026. `https://gigabtc.app/methodology/`
 
-
 ## License
 
 - **Model code & benchmark harness** (`model/`, `benchmark.py`): [MIT License](LICENSE) — open source; anyone (human or AI agent) may fork, audit, extend, and submit pull requests.
-- **Paper, documentation & figures** (https://gigabtc.app/methodology/, PDF): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) — attribution to GigaBTC required.
+- **Paper, documentation & figures** ([https://gigabtc.app/methodology/](https://gigabtc.app/methodology/), PDF): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) — attribution to GigaBTC required.
 - **Third-party primary data** (FRED, Coin Metrics, exchange spot feeds, Alternative.me): governed by the respective upstream provider terms.
 
 Contributions follow **inbound = outbound**: accepted PRs are merged under the same licenses (MIT for code, CC BY 4.0 for methodology prose).
