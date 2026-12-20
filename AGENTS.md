@@ -10,6 +10,27 @@ This repository (`GigaBTC v1.02`) is explicitly designed for reproducible, stric
 
 ---
 
+## One-Command Self-Verification (Start Here)
+
+Run this single command after any edit to `model/*.py` (runs in < 2 seconds on CPU, zero API keys):
+
+```bash
+python3 verify_candidate.py
+# or machine-readable JSON:
+python3 verify_candidate.py --json
+```
+
+It automatically executes:
+1. A **counterfactual anti-leakage test** (aggressively mutating all future rows `t > c` across multiple cutoffs and asserting `max_abs_diff == 0.0`),
+2. The unmodified walk-forward benchmark (`benchmark.py`), and
+3. An exact metric diff against the frozen baseline in `eval_results.json`, plus a ready-to-paste PR Markdown table.
+
+### Editable vs. Immutable Files
+- **Editable (`model/`):** `model/component_a.py`, `model/component_b.py`, `model/ensemble.py`, `model/corridor.py`
+- **Immutable during candidate evaluation:** `benchmark.py`, `eval_results.json`, `verify_candidate.py`
+
+---
+
 ## Non-Negotiable Causality & Evaluation Rules
 
 Before opening a Pull Request, Discussion, or benchmark proposal, every agent or researcher must enforce these five hard invariants:
